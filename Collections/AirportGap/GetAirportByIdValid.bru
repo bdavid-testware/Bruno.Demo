@@ -1,0 +1,24 @@
+meta {
+  name: GetAirportByIdValid
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/airports/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: BUD
+}
+
+assert {
+  res.status: eq 200
+  res.body.data.id: eq BUD
+}
+
+settings {
+  encodeUrl: true
+}

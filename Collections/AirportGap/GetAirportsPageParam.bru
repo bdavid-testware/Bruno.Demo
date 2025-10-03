@@ -1,0 +1,26 @@
+meta {
+  name: GetAirportsPageParam
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://airportgap.com/api/airports?page=11
+  body: none
+  auth: inherit
+}
+
+params:query {
+  page: 11
+}
+
+assert {
+  res.status: eq 200
+  res.body: isJson
+  res.body: isNotEmpty
+  res.body.links.self: eq https://airportgap.com/api/airports?page=11
+}
+
+settings {
+  encodeUrl: true
+}

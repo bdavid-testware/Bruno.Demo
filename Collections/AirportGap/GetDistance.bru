@@ -1,0 +1,26 @@
+meta {
+  name: GetDistance
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/airports/distance
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  from: BUD
+  to: LHR
+}
+
+assert {
+  res.status: eq 200
+  res.body.data.type: eq airport_distance
+  res.responseTime: lte 4000
+}
+
+settings {
+  encodeUrl: false
+}

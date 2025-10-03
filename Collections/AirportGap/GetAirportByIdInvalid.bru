@@ -1,0 +1,24 @@
+meta {
+  name: GetAirportByIdInvalid
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/airports/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: BDPST
+}
+
+assert {
+  res.status: eq 404
+  res.body.errors: isNotEmpty
+}
+
+settings {
+  encodeUrl: true
+}

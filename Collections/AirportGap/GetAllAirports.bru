@@ -1,0 +1,19 @@
+meta {
+  name: GetAllAirports
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://airportgap.com/api/airports
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+}

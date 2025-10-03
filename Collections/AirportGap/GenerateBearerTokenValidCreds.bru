@@ -1,0 +1,27 @@
+meta {
+  name: GenerateBearerTokenValidCreds
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/tokens
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "email" : "{{process.env.EMAIL}}",
+    "password" : "{{process.env.PASSWORD}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.token: isNotEmpty
+}
+
+settings {
+  encodeUrl: true
+}

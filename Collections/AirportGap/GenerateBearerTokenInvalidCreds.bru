@@ -1,0 +1,26 @@
+meta {
+  name: GenerateBearerTokenInvalidCreds
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/tokens
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "email" : "notavalidemail@gmail.com",
+    "password" : "{{process.env.PASSWORD}}"
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+settings {
+  encodeUrl: true
+}
